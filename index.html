@@ -59,12 +59,14 @@ h2 .o{color:var(--orange)}
 
 /* hero */
 .hero{padding-top:24px}
-.photo{position:relative;border-radius:var(--r-lg);overflow:hidden;aspect-ratio:4/5;max-height:62vh;width:100%;background:#0a1430}
-.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.brand{display:flex;justify-content:center;padding:4px 0 18px}
+.brand img{width:150px;height:auto}
+.photo{position:relative;border-radius:var(--r-lg);overflow:hidden;aspect-ratio:1/1;max-height:46vh;width:100%;background:#0a1430}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
 .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(3,45,151,.92) 100%)}
 .photo .tag{position:absolute;left:18px;right:18px;bottom:16px;z-index:1}
 .photo .tag p{font-size:14px;font-weight:600;color:var(--soft)}
-h1{font-weight:900;font-size:clamp(30px,8.6vw,40px);line-height:1.02;letter-spacing:-.015em;text-transform:uppercase}
+h1{font-weight:900;font-size:clamp(28px,7.6vw,36px);line-height:1.02;letter-spacing:-.015em;text-transform:uppercase}
 .hero-copy{margin-top:20px}
 .hero-copy .sub{font-size:17px;font-weight:600;margin-top:10px}
 .hero-copy .sub b{color:var(--orange);font-weight:800}
@@ -189,6 +191,7 @@ footer .row{display:flex;justify-content:center;gap:4px 18px;flex-wrap:wrap;marg
   <!-- 1. Portada -->
   <section class="hero" aria-labelledby="t-hero">
     <div class="wrap">
+      <div class="brand enter"><img src="img/logo-power-solar.png" width="480" height="221" alt="Power Solar"></div>
       <div class="photo enter">
         <img src="img/luis-hero.jpg" width="640" height="800" alt="Luis Ángel López con camisa de Power Solar" fetchpriority="high">
         <div class="tag">
@@ -283,13 +286,14 @@ footer .row{display:flex;justify-content:center;gap:4px 18px;flex-wrap:wrap;marg
       <h2 id="t-solar">Sistema solar con <span class="o">pago fijo</span></h2>
       <p class="lead">De día tus placas generan crédito. De noche usas ese crédito. Tu pago no sube cuando LUMA sube.</p>
       <div class="card">
-        <div class="from"><span class="per">Desde</span><span class="num">$86</span><span class="per">al mes</span></div>
-        <p class="from-note">$0 de pronto con Power Lease. Sujeto a aprobación. El pago final depende de tu consumo.</p>
+        <div class="from"><span class="per">Desde</span><span class="num">$89</span><span class="per">al mes</span></div>
+        <p class="from-note">$0 de pronto con Power Lease. Desde 9 placas Tesla de 420W, sin batería. Sujeto a aprobación. El pago final depende de tu consumo.</p>
         <ul class="checks">
+          <li>Sistema 100% Tesla: placas de 420W, inversor de 11.6 kW y batería Powerwall 3.</li>
           <li>Power Lease no se registra en tu crédito y el contrato es transferible.</li>
           <li>Anclaje UNIRAC que resiste vientos de 180 MPH.</li>
           <li>Garantía de 10 años en la instalación, filtraciones incluidas.</li>
-          <li>Opción con batería para seguir con luz en los apagones.</li>
+          <li>Con la Powerwall 3 sigues con luz en los apagones, sin tocar botones.</li>
         </ul>
         <a class="btn btn-primary" data-wa="Hola Luis, tengo casa y quiero mi cálculo gratis de placas solares." href="https://wa.me/17876058373">Quiero mi cálculo gratis</a>
         <p class="center"><a class="link" href="https://consumoanual2.netlify.app/" target="_blank" rel="noopener">¿No sabes cuánto consumes? Calcúlalo aquí</a></p>
