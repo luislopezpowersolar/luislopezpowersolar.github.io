@@ -9,6 +9,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
 <style>
   :root{
     --blue:#1361E4; --blue-2:#0738A9; --blue-3:#032D97;
@@ -269,6 +271,13 @@
   }
   /* ---------- Propuesta (PDF) ---------- */
   #propuesta{ display:none; }
+  #propuesta.capturing{ display:block; position:fixed; left:-12000px; top:0; width:8.5in; }
+  #ppOverlay{ position:fixed; inset:0; z-index:9999; background:rgba(3,45,151,.78); display:none; align-items:center; justify-content:center; padding:20px; }
+  #ppOverlay.show{ display:flex; }
+  #ppOverlay .box{ background:#fff; color:#0F2E7A; border-radius:20px; padding:22px 20px; max-width:360px; width:100%; text-align:center; font-family:'Montserrat',system-ui,sans-serif; }
+  #ppOverlay h3{ margin:0 0 6px; font-size:20px; font-weight:900; }
+  #ppOverlay p{ margin:0 0 16px; font-size:13px; font-weight:600; color:#4A5F94; }
+  #ppOverlay .btn{ width:100%; margin-top:10px; }
   .pp-page{ width:8.5in; height:10.98in; position:relative; overflow:hidden; background:#fff; color:#0F2E7A; font-family:'Montserrat',system-ui,sans-serif; -webkit-print-color-adjust:exact; print-color-adjust:exact; page-break-after:always; break-after:page; box-sizing:border-box; }
   .pp-page:last-child{ page-break-after:auto; break-after:auto; }
   .pp-head{ background:linear-gradient(180deg,#1361E4,#032D97); color:#fff; padding:.42in .6in .38in; position:relative; }
@@ -662,6 +671,7 @@
 </div>
 
 <div id="propuesta"></div>
+<div id="ppOverlay"><div class="box"><h3 id="ppTitle">Propuesta lista</h3><p id="ppSub">Compártela o guárdala como PDF.</p><button class="btn btn-primary" id="ppShare" type="button">Compartir PDF</button><button class="btn btn-secondary" id="ppOpen" type="button">Abrir / Descargar</button><button class="btn btn-ghost" id="ppClose" type="button">Cerrar</button></div></div>
 <div class="toast" id="toast"></div>
 
 <div class="modal-bg" id="modalBg">
@@ -1563,12 +1573,52 @@ function generarPropuestaInner(){
     </div>
     ${foot}
   </div>`;
-  const prevTitle = document.title;
-  document.title = 'Propuesta Power Solar' + (ref ? ' - ' + ref.replace(/[^\w\sáéíóúñÁÉÍÓÚÑ.-]/g,'') : '');
-  // print() directo dentro del toque (Safari del iPad bloquea print() si se llama con retraso)
-  window.print();
-  setTimeout(()=>{ document.title = prevTitle; }, 1500);
+  const nombreArchivo = 'Propuesta Power Solar' + (ref ? ' - ' + ref.replace(/[^\w\sáéíóúñÁÉÍÓÚÑ.-]/g,'').trim() : '') + '.pdf';
+  if(window.html2canvas && window.jspdf){
+    crearPDFPropuesta(nombreArchivo);
+  } else {
+    // Sin librerías (sin conexión): imprimir desde el navegador
+    const prevTitle = document.title; document.title = nombreArchivo.replace('.pdf','');
+    window.print();
+    setTimeout(()=>{ document.title = prevTitle; }, 1500);
+  }
 }
+
+let ppUrl = null, ppFile = null;
+async function crearPDFPropuesta(nombreArchivo){
+  showToast('Generando PDF…');
+  const cont = document.getElementById('propuesta');
+  cont.classList.add('capturing');
+  try{
+    if(document.fonts && document.fonts.ready) await document.fonts.ready;
+    const pages = cont.querySelectorAll('.pp-page');
+    const pdf = new window.jspdf.jsPDF({ unit:'in', format:'letter', orientation:'portrait' });
+    for(let i=0;i<pages.length;i++){
+      const canvas = await window.html2canvas(pages[i], { scale:2, backgroundColor:'#ffffff', useCORS:true, logging:false, windowWidth:816 });
+      if(i>0) pdf.addPage('letter','portrait');
+      pdf.addImage(canvas.toDataURL('image/jpeg',0.93),'JPEG',0,0,8.5,11);
+    }
+    const blob = pdf.output('blob');
+    if(ppUrl) URL.revokeObjectURL(ppUrl);
+    ppUrl = URL.createObjectURL(blob);
+    ppFile = new File([blob], nombreArchivo, {type:'application/pdf'});
+    document.getElementById('ppOverlay').classList.add('show');
+    document.getElementById('ppShare').style.display = (navigator.canShare && navigator.canShare({files:[ppFile]})) ? '' : 'none';
+  }catch(err){
+    console.error(err);
+    showToast('No se pudo crear el PDF: ' + (err && err.message || err));
+  }finally{
+    cont.classList.remove('capturing');
+  }
+}
+document.getElementById('ppClose').addEventListener('click',()=>document.getElementById('ppOverlay').classList.remove('show'));
+document.getElementById('ppShare').addEventListener('click', async ()=>{
+  try{ await navigator.share({ files:[ppFile], title:ppFile.name }); }catch(e){ if(e && e.name!=='AbortError') showToast('No se pudo compartir; usa Abrir / Descargar'); }
+});
+document.getElementById('ppOpen').addEventListener('click', ()=>{
+  const a=document.createElement('a'); a.href=ppUrl; a.download=ppFile.name; a.target='_blank'; a.rel='noopener';
+  document.body.appendChild(a); a.click(); a.remove();
+});
 </script>
 
 </body>
