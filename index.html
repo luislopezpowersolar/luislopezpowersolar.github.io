@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Luis Ángel López · Consultor de Power Solar en el oeste de Puerto Rico</title>
+<meta name="description" content="Orientación gratis de energía solar y baterías EcoFlow en el oeste y norte de Puerto Rico. Escríbeme por WhatsApp: 787-605-8373.">
+<meta name="theme-color" content="#032D97">
+<link rel="canonical" href="https://luislopezpowersolar.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Luis Ángel López · Power Solar">
+<meta property="og:description" content="Orientación gratis de energía solar y baterías EcoFlow. Escríbeme por WhatsApp.">
+<meta property="og:image" content="https://luislopezpowersolar.github.io/share.jpg">
+<meta property="og:url" content="https://luislopezpowersolar.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#1361E4; --navy:#0738A9; --deep:#032D97; --ink-navy:#0F2E7A;
+  --orange:#F96B21; --orange-press:#E05A14;
+  --white:#fff; --soft:rgba(255,255,255,.78); --faint:rgba(255,255,255,.14);
+  --eco-bg:#05080B; --eco:#28BBB5; --eco-light:#65CECA;
+  --r-lg:22px; --r-md:16px; --r-pill:999px;
+  --pad:20px; --max:560px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--deep)}
+body{font-family:Montserrat,system-ui,sans-serif;color:var(--white);line-height:1.5;
+  background:linear-gradient(180deg,var(--blue) 0,var(--navy) 1400px,var(--deep) 3200px,var(--deep) 100%);
+  min-height:100vh;padding-bottom:96px;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;color:var(--ink-navy);padding:10px 14px;border-radius:10px;font-weight:700;z-index:99}
+.skip:focus{left:8px}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+section{padding:40px 0}
+h2{font-weight:900;font-size:clamp(24px,6.4vw,30px);line-height:1.1;letter-spacing:-.01em;text-transform:uppercase}
+h2 .o{color:var(--orange)}
+.lead{color:var(--soft);font-size:16px;margin-top:10px}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--orange)}
+
+/* buttons */
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:14px 22px;
+  border-radius:var(--r-pill);font-weight:800;font-size:16px;text-decoration:none;border:0;cursor:pointer;
+  font-family:inherit;width:100%;transition:transform .15s ease,background-color .15s ease,box-shadow .15s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn-primary{background:var(--orange);color:#fff;box-shadow:0 8px 22px rgba(249,107,33,.35)}
+.btn-primary:hover{background:#ff7a33}
+.btn-primary:active{background:var(--orange-press)}
+.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border:1.5px solid rgba(255,255,255,.35)}
+.btn-ghost:hover{background:rgba(255,255,255,.18)}
+.btn svg{width:22px;height:22px;flex:none;fill:currentColor}
+.link{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:#fff;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.4)}
+.link:hover{text-decoration-color:var(--orange)}
+
+/* hero */
+.hero{padding-top:24px}
+.photo{position:relative;border-radius:var(--r-lg);overflow:hidden;aspect-ratio:4/5;max-height:62vh;width:100%;background:#0a1430}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(3,45,151,.92) 100%)}
+.photo .tag{position:absolute;left:18px;right:18px;bottom:16px;z-index:1}
+.photo .tag p{font-size:14px;font-weight:600;color:var(--soft)}
+h1{font-weight:900;font-size:clamp(30px,8.6vw,40px);line-height:1.02;letter-spacing:-.015em;text-transform:uppercase}
+.hero-copy{margin-top:20px}
+.hero-copy .sub{font-size:17px;font-weight:600;margin-top:10px}
+.hero-copy .sub b{color:var(--orange);font-weight:800}
+.actions{display:grid;gap:12px;margin-top:20px}
+.socials{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:18px}
+.soc{display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;font-size:12px;font-weight:700;color:var(--soft)}
+.soc span.ic{width:100%;max-width:54px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:#fff;transition:transform .15s ease}
+.soc:hover span.ic{transform:translateY(-2px)}
+.soc:active span.ic{transform:scale(.95)}
+.soc svg{width:26px;height:26px}
+
+/* offer */
+.offer{position:relative;overflow:hidden;border-radius:var(--r-lg);padding:26px 22px 22px;
+  background:linear-gradient(180deg,#1a4fd0 0%,var(--deep) 100%);border:1.5px solid rgba(255,255,255,.18);text-align:center}
+.offer::before{content:"";position:absolute;left:50%;bottom:-250px;width:340px;height:340px;transform:translateX(-50%);
+  border-radius:50%;border:24px solid var(--orange);opacity:.85;pointer-events:none}
+.offer>*{position:relative}
+.pill{display:inline-block;background:var(--orange);color:#fff;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:8px 16px;border-radius:var(--r-pill)}
+.offer .t1{font-weight:900;text-transform:uppercase;font-size:20px;margin-top:16px;line-height:1.15}
+.offer .big{font-weight:900;color:var(--orange);font-size:clamp(64px,20vw,88px);line-height:.95;letter-spacing:-.02em}
+.offer .t2{font-weight:900;text-transform:uppercase;font-size:20px;line-height:1.15}
+.offer .t3{color:var(--soft);font-weight:600;margin-top:10px;font-size:15px}
+.count{display:inline-flex;gap:8px;align-items:baseline;margin:16px 0 4px;background:rgba(0,0,0,.25);padding:8px 14px;border-radius:12px;font-weight:700;font-size:14px}
+.count b{font-size:22px;font-weight:900;color:#fff}
+.offer .btn{margin-top:16px}
+.offer .legal{padding-bottom:84px}
+.legal{font-size:12px;color:rgba(255,255,255,.72);margin-top:12px;line-height:1.45}
+
+/* quiz */
+.quiz{background:#fff;color:var(--ink-navy);border-radius:var(--r-lg);padding:24px 20px;margin-top:20px}
+.q{border:0;margin-top:20px}
+.q:first-of-type{margin-top:0}
+.q legend,.q label.lbl{font-weight:800;font-size:16px;margin-bottom:10px;display:block}
+.q .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink-navy);color:#fff;font-size:12px;margin-right:8px;vertical-align:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:inline-flex;align-items:center;min-height:46px;padding:10px 16px;border-radius:var(--r-pill);border:1.5px solid #c9d4ef;font-weight:700;font-size:15px;cursor:pointer;transition:all .15s ease;user-select:none}
+.chip span:hover{border-color:var(--ink-navy)}
+.chip input:checked+span{background:var(--ink-navy);border-color:var(--ink-navy);color:#fff}
+.chip input:focus-visible+span{outline:3px solid var(--orange);outline-offset:2px}
+.field{width:100%;min-height:50px;border:1.5px solid #c9d4ef;border-radius:14px;padding:12px 14px;font:600 16px Montserrat,sans-serif;color:var(--ink-navy);background:#f7f9ff}
+.field:focus{outline:none;border-color:var(--ink-navy);background:#fff}
+.quiz .btn{margin-top:22px}
+.quiz .after{font-size:13px;color:#4b5a86;margin-top:10px;text-align:center}
+.quiz .after a{color:var(--ink-navy);font-weight:700}
+
+/* solar */
+.card{background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.16);border-radius:var(--r-lg);padding:24px 20px;margin-top:20px}
+.from{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.from .num{font-weight:900;font-size:56px;line-height:1;color:var(--orange);letter-spacing:-.02em}
+.from .per{font-weight:800;text-transform:uppercase;font-size:16px}
+.from-note{font-size:13px;color:var(--soft);margin-top:4px}
+.checks{list-style:none;margin-top:18px;display:grid;gap:12px}
+.checks li{display:grid;grid-template-columns:26px 1fr;gap:10px;font-weight:600;font-size:15px}
+.checks li::before{content:"";width:22px;height:22px;margin-top:1px;border-radius:50%;background:var(--orange) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6L20.1 8.4 18.7 7z' fill='%23fff'/%3E%3C/svg%3E") center/16px no-repeat}
+.card .btn{margin-top:22px}
+.card .center{text-align:center;margin-top:8px}
+
+/* ecoflow */
+.eco{background:radial-gradient(120% 60% at 50% 0%,rgba(40,187,181,.22),transparent 60%),radial-gradient(120% 50% at 50% 100%,rgba(40,187,181,.16),transparent 60%),var(--eco-bg);margin:20px 0}
+.eco .kicker{color:var(--eco)}
+.eco h2 .t{color:var(--eco);text-shadow:0 0 22px rgba(40,187,181,.5)}
+.models{display:grid;gap:12px;margin-top:22px}
+.model{border:1.5px solid rgba(40,187,181,.35);border-radius:var(--r-md);padding:18px;background:rgba(255,255,255,.03);transition:transform .15s ease,border-color .15s ease}
+.model:hover{transform:translateY(-2px);border-color:var(--eco)}
+.model .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.model h3{font-weight:900;font-size:19px;text-transform:uppercase}
+.model .badge{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#05080B;background:var(--eco);padding:4px 10px;border-radius:var(--r-pill);white-space:nowrap}
+.specs{display:flex;gap:18px;margin-top:10px}
+.specs div{font-size:12px;color:rgba(255,255,255,.65);font-weight:600}
+.specs b{display:block;font-size:20px;color:#fff;font-weight:900}
+.model p{font-size:14px;color:rgba(255,255,255,.8);margin-top:10px}
+.btn-eco{background:var(--eco);color:#05080B;min-height:48px;font-size:15px;margin-top:14px}
+.btn-eco:hover{background:var(--eco-light)}
+.eco .legal{margin-top:16px}
+
+/* trust */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.stat{background:#fff;color:var(--ink-navy);border-radius:var(--r-md);padding:18px 16px}
+.stat b{display:block;font-weight:900;font-size:28px;line-height:1.05;color:var(--deep)}
+.stat b em{font-style:normal;color:var(--orange)}
+.stat span{font-size:13px;font-weight:700;display:block;margin-top:4px}
+
+/* about */
+.about{display:grid;gap:18px;margin-top:20px}
+.about .ph{border-radius:var(--r-lg);overflow:hidden;aspect-ratio:4/5;background:#0a1430}
+.about .ph img{width:100%;height:100%;object-fit:cover;object-position:60% 30%;transition:transform .4s ease}
+.about .ph:hover img{transform:scale(1.03)}
+.about p{font-size:16px;color:var(--soft)}
+.about p strong{color:#fff}
+
+footer{padding:24px 0 30px;text-align:center;font-size:13px;color:rgba(255,255,255,.7)}
+footer .row{display:flex;justify-content:center;gap:4px 18px;flex-wrap:wrap;margin-bottom:10px}
+
+/* sticky bar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:12px var(--pad) calc(12px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,rgba(3,45,151,0),rgba(3,45,151,.96) 35%);transition:transform .25s ease}
+.bar .btn{max-width:var(--max);margin:0 auto;white-space:nowrap;font-size:15px;padding:14px 16px}
+.bar.hide{transform:translateY(120%)}
+
+/* entrance */
+@media (prefers-reduced-motion:no-preference){
+  .enter{opacity:0;transform:translateY(14px);animation:up .7s cubic-bezier(.2,.7,.2,1) forwards}
+  .enter.d2{animation-delay:.12s}.enter.d3{animation-delay:.24s}
+  @keyframes up{to{opacity:1;transform:none}}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media (max-width:360px){
+  .socials{gap:4px}.soc{font-size:10px}
+  .stat b{font-size:23px}.stat{padding:16px 12px}
+}
+@media (min-width:900px){
+  :root{--max:600px}
+  section{padding:56px 0}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#orientacion">Saltar a la orientación</a>
+
+<main>
+  <!-- 1. Portada -->
+  <section class="hero" aria-labelledby="t-hero">
+    <div class="wrap">
+      <div class="photo enter">
+        <img src="img/luis-hero.jpg" width="640" height="800" alt="Luis Ángel López con camisa de Power Solar" fetchpriority="high">
+        <div class="tag">
+          <h1 id="t-hero">Luis Ángel<br>López</h1>
+          <p>Consultor energético de Power Solar · Aguadilla, PR</p>
+        </div>
+      </div>
+      <div class="hero-copy enter d2">
+        <p class="sub">Energía solar y baterías para tu casa en el oeste y norte de Puerto Rico. <b>La orientación es gratis.</b></p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#orientacion">Pedir mi orientación gratis</a>
+          <a class="btn btn-ghost" data-wa="Hola Luis, vi tu página y quiero orientación." href="https://wa.me/17876058373">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Escribirme por WhatsApp</a>
+        </div>
+      </div>
+      <nav class="socials enter d3" aria-label="Redes y contacto">
+        <a class="soc" href="https://www.facebook.com/Powersolaraguadilla" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0866FF" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></span>Facebook</a>
+        <a class="soc" href="https://instagram.com/powersolarbyluisangel" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#E4405F" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></span>Instagram</a>
+        <a class="soc" data-wa="Hola Luis, vi tu página y quiero orientación." href="https://wa.me/17876058373"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#25D366" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span>WhatsApp</a>
+        <a class="soc" href="tel:+17876058373"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0F2E7A" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span>Llamar</a>
+        <a class="soc" href="mailto:luislopezpowersolar@gmail.com"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0F2E7A" d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg></span>Email</a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- 2. Oferta: se esconde sola después del 15 de diciembre de 2026 -->
+  <section id="oferta" aria-labelledby="t-oferta" data-ends="2026-12-16T04:00:00Z">
+    <div class="wrap">
+      <div class="offer">
+        <span class="pill">Hasta el 15 de diciembre</span>
+        <h2 id="t-oferta" class="t1">Power Solar te cubre</h2>
+        <p class="big">50%</p>
+        <p class="t2">de tu mensualidad por 6 meses</p>
+        <p class="t3">En sistemas solares con o sin batería.</p>
+        <p class="count" id="count" hidden><b id="days">0</b><span id="days-l">días para que termine</span></p>
+        <a class="btn btn-primary" data-wa="Hola Luis, me interesa la oferta de la mitad del pago por 6 meses." href="https://wa.me/17876058373">Aprovechar la oferta</a>
+        <p class="legal">Válido hasta el 15 de diciembre de 2026. Sujeto a aprobación de crédito. Aplican restricciones. No se puede combinar con otras ofertas.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Cuestionario -->
+  <section id="orientacion" aria-labelledby="t-quiz">
+    <div class="wrap">
+      <p class="kicker">Orientación gratis</p>
+      <h2 id="t-quiz">Cuéntame de tu casa <span class="o">en 30 segundos</span></h2>
+      <p class="lead">Contesta 5 preguntas y te llega el mensaje listo para WhatsApp. Así te contesto con información de tu caso.</p>
+      <form class="quiz" id="quiz" novalidate>
+        <fieldset class="q">
+          <legend><span class="n">1</span>¿Dónde vives?</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="vivienda" value="casa"><span>Casa</span></label>
+            <label class="chip"><input type="radio" name="vivienda" value="apartamento"><span>Apartamento</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="q">
+          <legend><span class="n">2</span>¿Cuánto pagas de LUMA al mes?</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="luma" value="menos de $100"><span>Menos de $100</span></label>
+            <label class="chip"><input type="radio" name="luma" value="$100 a $200"><span>$100 a $200</span></label>
+            <label class="chip"><input type="radio" name="luma" value="$200 a $300"><span>$200 a $300</span></label>
+            <label class="chip"><input type="radio" name="luma" value="más de $300"><span>Más de $300</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="q">
+          <legend><span class="n">3</span>¿Qué te preocupa más?</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="preocupa" value="la factura alta"><span>La factura alta</span></label>
+            <label class="chip"><input type="radio" name="preocupa" value="los apagones"><span>Los apagones</span></label>
+            <label class="chip"><input type="radio" name="preocupa" value="los huracanes"><span>Los huracanes</span></label>
+          </div>
+        </fieldset>
+        <div class="q">
+          <label class="lbl" for="pueblo"><span class="n">4</span>¿En qué pueblo?</label>
+          <input class="field" id="pueblo" name="pueblo" autocomplete="address-level2" placeholder="Ej. Aguadilla">
+        </div>
+        <div class="q">
+          <label class="lbl" for="nombre"><span class="n">5</span>¿Cómo te llamas?</label>
+          <input class="field" id="nombre" name="nombre" autocomplete="given-name" placeholder="Tu nombre">
+        </div>
+        <button class="btn btn-primary" type="submit">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Enviar por WhatsApp</button>
+        <p class="after">¿Prefieres no contestar? <a data-wa="Hola Luis, quiero orientación." href="https://wa.me/17876058373">Escríbeme directo</a></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- 4. Solar para casas -->
+  <section id="solar" aria-labelledby="t-solar">
+    <div class="wrap">
+      <p class="kicker">Si tienes casa</p>
+      <h2 id="t-solar">Sistema solar con <span class="o">pago fijo</span></h2>
+      <p class="lead">De día tus placas generan crédito. De noche usas ese crédito. Tu pago no sube cuando LUMA sube.</p>
+      <div class="card">
+        <div class="from"><span class="per">Desde</span><span class="num">$86</span><span class="per">al mes</span></div>
+        <p class="from-note">$0 de pronto con Power Lease. Sujeto a aprobación. El pago final depende de tu consumo.</p>
+        <ul class="checks">
+          <li>Power Lease no se registra en tu crédito y el contrato es transferible.</li>
+          <li>Anclaje UNIRAC que resiste vientos de 180 MPH.</li>
+          <li>Garantía de 10 años en la instalación, filtraciones incluidas.</li>
+          <li>Opción con batería para seguir con luz en los apagones.</li>
+        </ul>
+        <a class="btn btn-primary" data-wa="Hola Luis, tengo casa y quiero mi cálculo gratis de placas solares." href="https://wa.me/17876058373">Quiero mi cálculo gratis</a>
+        <p class="center"><a class="link" href="https://consumoanual2.netlify.app/" target="_blank" rel="noopener">¿No sabes cuánto consumes? Calcúlalo aquí</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. EcoFlow -->
+  <section id="ecoflow" class="eco" aria-labelledby="t-eco">
+    <div class="wrap">
+      <p class="kicker">Si vives en apartamento</p>
+      <h2 id="t-eco">Baterías <span class="t">EcoFlow</span></h2>
+      <p class="lead">Portátiles y sin placas en el techo. Para mantener lo esencial prendido cuando se va la luz.</p>
+      <div class="models">
+        <article class="model">
+          <div class="top"><h3>Delta 2 Max</h3></div>
+          <div class="specs"><div><b>2,048 Wh</b>capacidad</div><div><b>4,800 W</b>pico</div></div>
+          <p>Lo básico de la casa: nevera, TV, abanicos e internet.</p>
+          <a class="btn btn-eco" data-wa="Hola Luis, me interesa la EcoFlow Delta 2 Max. ¿Cuál es el precio vigente?" href="https://wa.me/17876058373">Pedir precio de la Delta 2 Max</a>
+        </article>
+        <article class="model">
+          <div class="top"><h3>Delta Pro</h3></div>
+          <div class="specs"><div><b>3,600 Wh</b>capacidad</div><div><b>7,200 W</b>pico</div></div>
+          <p>Para la casa que necesita más respaldo, sin A/C.</p>
+          <a class="btn btn-eco" data-wa="Hola Luis, me interesa la EcoFlow Delta Pro. ¿Cuál es el precio vigente?" href="https://wa.me/17876058373">Pedir precio de la Delta Pro</a>
+        </article>
+        <article class="model">
+          <div class="top"><h3>Delta Pro 3</h3><span class="badge">La más completa</span></div>
+          <div class="specs"><div><b>4,096 Wh</b>capacidad</div><div><b>8,000 W</b>pico</div></div>
+          <p>Respaldo para casi toda la casa, sin A/C.</p>
+          <a class="btn btn-eco" data-wa="Hola Luis, me interesa la EcoFlow Delta Pro 3. ¿Cuál es el precio vigente?" href="https://wa.me/17876058373">Pedir precio de la Delta Pro 3</a>
+        </article>
+      </div>
+      <p class="legal">Garantía de 10 años en Puerto Rico. Financiamiento disponible, sujeto a aprobación. Los precios cambian con las ofertas del mes: te doy el precio vigente por WhatsApp.</p>
+    </div>
+  </section>
+
+  <!-- 6. Por qué Power Solar -->
+  <section aria-labelledby="t-why">
+    <div class="wrap">
+      <p class="kicker">La compañía</p>
+      <h2 id="t-why">Power Solar es <span class="o">de aquí</span></h2>
+      <div class="stats">
+        <div class="stat"><b>80,000<em>+</em></b><span>clientes en Puerto Rico</span></div>
+        <div class="stat"><b>800<em>+</em></b><span>profesionales de campo</span></div>
+        <div class="stat"><b>24/7</b><span>servicio al cliente</span></div>
+        <div class="stat"><b>100<em>%</em></b><span>puertorriqueña</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Quién soy -->
+  <section aria-labelledby="t-about">
+    <div class="wrap">
+      <p class="kicker">Quién te atiende</p>
+      <h2 id="t-about">Soy Luis Ángel, <span class="o">de Aguadilla</span></h2>
+      <div class="about">
+        <div class="ph"><img src="img/luis-showroom.jpg" width="720" height="1051" alt="Luis Ángel López en el salón de exhibición de Power Solar"></div>
+        <p>Te explico tu factura de LUMA, te digo qué sistema te conviene y cuánto pagarías. <strong>Si no te conviene, también te lo digo.</strong></p>
+        <p>Visito casas desde Cabo Rojo hasta Arecibo y hasta Lares. La orientación es gratis y no te compromete a nada.</p>
+        <a class="btn btn-primary" href="#orientacion">Pedir mi orientación gratis</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <a class="link" href="https://www.facebook.com/Powersolaraguadilla" target="_blank" rel="noopener">Facebook</a>
+      <a class="link" href="https://instagram.com/powersolarbyluisangel" target="_blank" rel="noopener">Instagram</a>
+      <a class="link" href="tel:+17876058373">787-605-8373</a>
+    </div>
+    <p>Luis Ángel López · Consultor independiente de Power Solar · Aguadilla, Puerto Rico</p>
+  </div>
+</footer>
+
+<div class="bar" id="bar">
+  <a class="btn btn-primary" data-wa="Hola Luis, vi tu página y quiero orientación." href="https://wa.me/17876058373">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Orientación gratis por WhatsApp</a>
+</div>
+
+<script>
+(function(){
+  var PHONE='17876058373';
+  function wa(t){return 'https://wa.me/'+PHONE+'?text='+encodeURIComponent(t)}
+  document.querySelectorAll('[data-wa]').forEach(function(a){a.href=wa(a.getAttribute('data-wa'));a.target='_blank';a.rel='noopener'});
+
+  // Oferta: cuenta regresiva y se esconde sola al vencer
+  var off=document.getElementById('oferta');
+  if(off){
+    var end=new Date(off.getAttribute('data-ends')).getTime(), now=Date.now();
+    if(now>=end){off.remove()}
+    else{
+      var d=Math.ceil((end-now)/86400000);
+      document.getElementById('days').textContent=d;
+      document.getElementById('days-l').textContent=d===1?'día para que termine':'días para que termine';
+      document.getElementById('count').hidden=false;
+    }
+  }
+
+  // Cuestionario → mensaje de WhatsApp
+  document.getElementById('quiz').addEventListener('submit',function(e){
+    e.preventDefault();
+    var f=new FormData(this);
+    var viv=f.get('vivienda'), luma=f.get('luma'), pre=f.get('preocupa');
+    var pue=(f.get('pueblo')||'').trim(), nom=(f.get('nombre')||'').trim();
+    var m='Hola Luis'+(nom?', soy '+nom:'')+(pue?' de '+pue:'')+'.';
+    if(viv==='apartamento') m+=' Vivo en apartamento y me interesan las baterías EcoFlow.';
+    else if(viv==='casa') m+=' Tengo casa y quiero orientación de placas solares.';
+    else m+=' Quiero orientación.';
+    if(luma) m+=' Pago '+luma+' de LUMA al mes.';
+    if(pre) m+=' Me preocupan más '+pre+'.';
+    window.open(wa(m),'_blank','noopener');
+  });
+
+  // Barra fija: se esconde en la portada y en el cuestionario
+  var bar=document.getElementById('bar');
+  if('IntersectionObserver' in window){
+    var vis={};
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(x){vis[x.target.id||'hero']=x.isIntersecting});
+      bar.classList.toggle('hide',!!(vis.hero||vis.quiz));
+    },{threshold:0.15});
+    io.observe(document.querySelector('.hero .actions'));
+    io.observe(document.getElementById('quiz'));
+  }
+})();
+</script>
+</body>
+</html>
