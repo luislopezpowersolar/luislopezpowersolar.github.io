@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calculadora LUMA · ¿Cuánto le vas a pagar a LUMA? · Luis Ángel, Power Solar</title>
+<meta name="description" content="Calcula cuánto te cuesta LUMA hoy y cuánto le pagarías en 5, 10 y 15 años. Gratis, en 30 segundos.">
+<meta name="theme-color" content="#032D97">
+<link rel="canonical" href="https://luislopezpowersolar.github.io/calculadora/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="¿Cuánto le vas a pagar a LUMA en 15 años?">
+<meta property="og:description" content="Calcúlalo gratis en 30 segundos con tu factura.">
+<meta property="og:image" content="https://luislopezpowersolar.github.io/share.jpg">
+<meta property="og:url" content="https://luislopezpowersolar.github.io/calculadora/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1361E4;--navy:#0738A9;--deep:#032D97;--ink:#0F2E7A;--orange:#F96B21;--soft:rgba(255,255,255,.8);--r:22px;--max:560px;--pad:20px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--deep);-webkit-text-size-adjust:100%}
+body{font-family:Montserrat,system-ui,sans-serif;color:#fff;line-height:1.5;-webkit-font-smoothing:antialiased;
+  background:linear-gradient(180deg,var(--blue) 0,var(--navy) 900px,var(--deep) 2200px,var(--deep) 100%);min-height:100vh}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+header{padding:22px 0 8px;text-align:center}
+header .logo{width:130px;height:auto;margin:0 auto 18px;display:block}
+.back{display:inline-flex;min-height:44px;align-items:center;font-size:13px;font-weight:700;color:var(--soft);text-decoration:none}
+.back:hover{color:#fff}
+h1{font-weight:900;text-transform:uppercase;font-size:clamp(28px,8vw,38px);line-height:1.05;letter-spacing:-.015em}
+h1 .o{color:var(--orange)}
+.sub{color:var(--soft);font-size:16px;margin-top:10px}
+h2{font-weight:900;text-transform:uppercase;font-size:20px;line-height:1.15}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--orange)}
+
+.panel{background:#fff;color:var(--ink);border-radius:var(--r);padding:22px 20px;margin-top:22px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:#EEF2FC;border-radius:999px;padding:4px;gap:4px}
+.seg button{min-height:46px;border:0;border-radius:999px;background:transparent;font:800 14px Montserrat,sans-serif;color:var(--ink);cursor:pointer;transition:background .15s ease}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.field-l{display:block;font-weight:800;font-size:16px;margin:20px 0 10px}
+.inp{position:relative}
+.inp input{width:100%;min-height:64px;border:2px solid #c9d4ef;border-radius:16px;padding:12px 70px 12px 18px;font:900 30px Montserrat,sans-serif;color:var(--ink);background:#f7f9ff}
+.inp input:focus{outline:none;border-color:var(--ink);background:#fff}
+.inp .u{position:absolute;right:18px;top:50%;transform:translateY(-50%);font-weight:800;font-size:16px;color:#5a6a96}
+.inp.money input{padding-left:40px}
+.inp .pre{position:absolute;left:18px;top:50%;transform:translateY(-50%);font-weight:900;font-size:30px;color:var(--ink)}
+.hint{font-size:13px;color:#4b5a86;margin-top:10px}
+details.where{margin-top:12px;font-size:14px}
+details.where summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;color:var(--ink)}
+.bill{margin-top:6px;border:1.5px solid #dfe6f7;border-radius:14px;padding:14px;font-size:13px;background:#fafbff}
+.bill .row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed #dfe6f7}
+.bill .row:last-child{border:0}
+.bill .hl{background:#FFF1E8;margin:0 -8px;padding:6px 8px;border-radius:8px;font-weight:800}
+.bill .hl b{color:var(--orange)}
+.err{color:#c2410c;font-size:13px;font-weight:700;margin-top:8px;min-height:1em}
+
+.results{margin-top:26px}
+.results[hidden]{display:none}
+.now{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.tile{background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.16);border-radius:16px;padding:16px}
+.tile .l{font-size:12px;font-weight:700;color:var(--soft)}
+.tile .v{font-weight:900;font-size:26px;line-height:1.1;margin-top:4px}
+.tile .s{font-size:12px;color:rgba(255,255,255,.65);margin-top:4px}
+.tile.warn{background:rgba(249,107,33,.14);border-color:rgba(249,107,33,.6)}
+.tile.warn .v{color:#FFB08A}
+
+.proj{margin-top:28px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid rgba(255,255,255,.4);background:transparent;color:#fff;font:700 13px Montserrat,sans-serif;cursor:pointer}
+.chip[aria-pressed="true"]{background:#fff;color:var(--ink);border-color:#fff}
+.bars{display:grid;gap:14px;margin-top:18px}
+.bar .top{display:flex;justify-content:space-between;align-items:baseline;font-weight:800}
+.bar .top span{font-size:14px}
+.bar .top b{font-size:24px;font-weight:900;color:var(--orange)}
+.track{height:16px;border-radius:999px;background:rgba(255,255,255,.12);margin-top:8px;overflow:hidden}
+.fill{height:100%;border-radius:999px;background:var(--orange);width:0;transition:width .7s cubic-bezier(.2,.7,.2,1)}
+.note{font-size:12px;color:rgba(255,255,255,.72);margin-top:12px}
+
+.ps{position:relative;overflow:hidden;margin-top:28px;border-radius:var(--r);padding:24px 20px 26px;background:linear-gradient(180deg,#1a4fd0,var(--deep));border:1.5px solid rgba(255,255,255,.18);text-align:center}
+.ps::before{content:"";position:absolute;left:50%;bottom:-260px;width:340px;height:340px;transform:translateX(-50%);border-radius:50%;border:24px solid var(--orange);opacity:.85;pointer-events:none}
+.ps>*{position:relative}
+.ps .t1{font-weight:900;text-transform:uppercase;font-size:18px;margin-top:10px}
+.ps .big{font-weight:900;color:var(--orange);font-size:clamp(60px,18vw,80px);line-height:.95;letter-spacing:-.02em}
+.ps .t2{font-weight:900;text-transform:uppercase;font-size:18px}
+.ps ul{list-style:none;text-align:left;display:grid;gap:10px;margin:18px 0 0}
+.ps li{display:grid;grid-template-columns:24px 1fr;gap:10px;font-weight:600;font-size:15px}
+.ps li::before{content:"";width:22px;height:22px;border-radius:50%;background:var(--orange) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6L20.1 8.4 18.7 7z' fill='%23fff'/%3E%3C/svg%3E") center/16px no-repeat}
+.ps .legal{font-size:12px;color:rgba(255,255,255,.72);margin-top:14px;padding-bottom:70px}
+
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:14px 20px;border-radius:999px;font:800 16px Montserrat,sans-serif;text-decoration:none;border:0;cursor:pointer;width:100%;transition:transform .15s ease,background-color .15s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--orange);color:#fff;box-shadow:0 8px 22px rgba(249,107,33,.35)}
+.btn-primary:hover{background:#ff7a33}
+.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border:1.5px solid rgba(255,255,255,.35);min-height:50px;font-size:15px}
+.btn svg{width:22px;height:22px;fill:currentColor;flex:none}
+.cta{display:grid;gap:12px;margin-top:22px}
+footer{padding:30px 0 40px;text-align:center;font-size:12px;color:rgba(255,255,255,.7)}
+footer p+p{margin-top:8px}
+footer a{font-weight:700}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (max-width:360px){.tile .v{font-size:22px}.inp input,.inp .pre{font-size:26px}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <img class="logo" src="../img/logo-power-solar.png" width="480" height="221" alt="Power Solar">
+  <h1>¿Cuánto le vas a pagar <span class="o">a LUMA?</span></h1>
+  <p class="sub">Pon tu consumo o lo que pagas al mes. Te enseño cuánto se va a LUMA en 5, 10 y 15 años.</p>
+</header>
+
+<main class="wrap">
+  <section class="panel" aria-labelledby="t-in">
+    <h2 id="t-in" class="kicker" style="color:var(--ink)">Tu factura</h2>
+    <div class="seg" role="group" aria-label="Cómo quieres entrar el dato" style="margin-top:12px">
+      <button type="button" id="m-usd" aria-pressed="true">Sé cuánto pago</button>
+      <button type="button" id="m-kwh" aria-pressed="false">Sé mis kWh</button>
+    </div>
+
+    <div id="box-usd">
+      <label class="field-l" for="usd">¿Cuánto pagas de luz al mes?</label>
+      <div class="inp money"><span class="pre">$</span><input id="usd" inputmode="decimal" autocomplete="off" placeholder="250"><span class="u">al mes</span></div>
+      <p class="hint">Usa el promedio de tus últimas facturas.</p>
+    </div>
+
+    <div id="box-kwh" hidden>
+      <label class="field-l" for="kwh">¿Cuántos kWh consumes al mes?</label>
+      <div class="inp"><input id="kwh" inputmode="numeric" autocomplete="off" placeholder="700"><span class="u">kWh</span></div>
+      <details class="where">
+        <summary>¿Dónde lo veo en la factura?</summary>
+        <div class="bill" aria-label="Ejemplo de factura de LUMA">
+          <div class="row"><span>Lectura anterior</span><span>45,210</span></div>
+          <div class="row"><span>Lectura actual</span><span>45,910</span></div>
+          <div class="row hl"><span>Consumo (kWh)</span><b>700</b></div>
+          <div class="row"><span>Total a pagar</span><span>$237.02</span></div>
+        </div>
+        <p class="hint">Busca "Consumo" o "kWh" en la parte de tu medidor. Si tu factura trae una gráfica de 12 meses, usa el promedio.</p>
+      </details>
+    </div>
+    <p class="err" id="err" role="alert"></p>
+  </section>
+
+  <section class="results" id="results" hidden aria-live="polite">
+    <p class="kicker">Hoy</p>
+    <h2>Lo que le pagas a LUMA</h2>
+    <div class="now">
+      <div class="tile"><p class="l">Al mes</p><p class="v" id="r-mes">$0</p><p class="s" id="r-kwh">0 kWh</p></div>
+      <div class="tile"><p class="l">Al año</p><p class="v" id="r-ano">$0</p><p class="s" id="r-rate">a 33.86¢ por kWh</p></div>
+      <div class="tile warn" id="t-next" style="grid-column:1/-1"><p class="l" id="r-next-l">Si suben los 9¢ que LUMA calcula para enero</p><p class="v" id="r-next">$0 al mes</p><p class="s" id="r-next-s">$0 más cada mes. Aumento no aprobado todavía.</p></div>
+    </div>
+
+    <div class="proj">
+      <p class="kicker">Proyección</p>
+      <h2>Lo que le pagarías a LUMA en total</h2>
+      <div class="chips" role="group" aria-label="Aumento anual de LUMA">
+        <button type="button" class="chip" data-g="0" aria-pressed="false">Si no sube</button>
+        <button type="button" class="chip" data-g="3" aria-pressed="true">Si sube 3% al año</button>
+        <button type="button" class="chip" data-g="5" aria-pressed="false">Si sube 5% al año</button>
+      </div>
+      <div class="bars">
+        <div class="bar"><div class="top"><span>En 5 años</span><b id="y5">$0</b></div><div class="track"><div class="fill" id="f5"></div></div></div>
+        <div class="bar"><div class="top"><span>En 10 años</span><b id="y10">$0</b></div><div class="track"><div class="fill" id="f10"></div></div></div>
+        <div class="bar"><div class="top"><span>En 15 años</span><b id="y15">$0</b></div><div class="track"><div class="fill" id="f15"></div></div></div>
+      </div>
+      <p class="note">Estimado con la tarifa residencial de octubre a diciembre de 2026 (33.86¢/kWh) y tu consumo de hoy. La tarifa de LUMA cambia cada 3 meses.</p>
+    </div>
+
+    <div class="ps">
+      <p class="kicker" style="color:#fff">Con Power Solar</p>
+      <p class="t1">Tu pago fijo desde</p>
+      <p class="big">$89</p>
+      <p class="t2">al mes, $0 de pronto</p>
+      <ul>
+        <li>Tu pago no sube cuando LUMA sube.</li>
+        <li>Sistema 100% Tesla: placas de 420W, inversor de 11.6 kW y Powerwall 3.</li>
+        <li>Te calculo gratis tu pago exacto con tu factura.</li>
+      </ul>
+      <p class="legal">Desde 9 placas Tesla de 420W, sin batería. El pago final depende de tu consumo. Sujeto a aprobación.</p>
+    </div>
+
+    <div class="cta">
+      <a class="btn btn-primary" id="send" href="https://wa.me/17876058373" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Enviar mi cálculo por WhatsApp</a>
+      <button type="button" class="btn btn-ghost" id="share">Compartir mi resultado</button>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p><a class="back" href="../">Volver a la página de Luis Ángel</a></p>
+  <p>Tarifas: Negociado de Energía de Puerto Rico. Los resultados son estimados.</p>
+  <p>Luis Ángel López · Consultor de Power Solar · <span style="white-space:nowrap">787-605-8373</span></p>
+</footer>
+
+<script>
+(function(){
+  // ===== Tarifas: actualiza aquí cada trimestre =====
+  var RATE = 0.3386;             // ¢/kWh residencial vigente (oct–dic 2026)
+  var RATE_LABEL = '33.86¢';
+  var NEXT = 0.09;               // posible aumento (no aprobado). Pon 0 para esconderlo.
+  var NEXT_UNTIL = '2027-01-31'; // después de esta fecha se esconde el aviso
+  var PHONE = '17876058373';
+  // ===================================================
+
+  var $ = function(id){return document.getElementById(id)};
+  var mode = 'usd', growth = 3, last = null;
+  var fmt = function(n){return '$'+Math.round(n).toLocaleString('en-US')};
+  var num = function(s){return parseFloat(String(s).replace(/[^0-9.]/g,''))};
+
+  function setMode(m){
+    mode = m;
+    $('m-usd').setAttribute('aria-pressed', m==='usd');
+    $('m-kwh').setAttribute('aria-pressed', m==='kwh');
+    $('box-usd').hidden = m!=='usd'; $('box-kwh').hidden = m!=='kwh';
+    (m==='usd'?$('usd'):$('kwh')).focus();
+    calc();
+  }
+  $('m-usd').onclick=function(){setMode('usd')};
+  $('m-kwh').onclick=function(){setMode('kwh')};
+
+  function total(monthly, years, g){
+    var t=0; for(var y=0;y<years;y++) t += monthly*12*Math.pow(1+g/100,y); return t;
+  }
+
+  function calc(){
+    var raw = mode==='usd'? $('usd').value : $('kwh').value, v = num(raw);
+    $('err').textContent='';
+    if(!raw || isNaN(v) || v<=0){ $('results').hidden=true; last=null; return; }
+    if(mode==='usd' && (v<10||v>3000)){ $('err').textContent='Pon una cantidad entre $10 y $3,000 al mes.'; $('results').hidden=true; return; }
+    if(mode==='kwh' && (v<30||v>8000)){ $('err').textContent='Pon un consumo entre 30 y 8,000 kWh al mes.'; $('results').hidden=true; return; }
+    var kwh = mode==='usd'? v/RATE : v;
+    var mes = mode==='usd'? v : v*RATE;
+    $('r-mes').textContent = fmt(mes);
+    $('r-kwh').textContent = Math.round(kwh).toLocaleString('en-US')+' kWh'+(mode==='usd'?' aprox.':'');
+    $('r-ano').textContent = fmt(mes*12);
+    $('r-rate').textContent = 'a '+RATE_LABEL+' por kWh';
+    var showNext = NEXT>0 && new Date() <= new Date(NEXT_UNTIL+'T23:59:59-04:00');
+    $('t-next').hidden = !showNext;
+    if(showNext){
+      var nm = kwh*(RATE+NEXT);
+      $('r-next').textContent = fmt(nm)+' al mes';
+      $('r-next-s').textContent = fmt(nm-mes)+' más cada mes. Aumento no aprobado todavía.';
+    }
+    var t5=total(mes,5,growth), t10=total(mes,10,growth), t15=total(mes,15,growth);
+    $('y5').textContent=fmt(t5); $('y10').textContent=fmt(t10); $('y15').textContent=fmt(t15);
+    $('results').hidden=false;
+    requestAnimationFrame(function(){
+      $('f5').style.width=(t5/t15*100)+'%'; $('f10').style.width=(t10/t15*100)+'%'; $('f15').style.width='100%';
+    });
+    last = {kwh:Math.round(kwh), mes:Math.round(mes), t15:Math.round(t15)};
+    var msg = 'Hola Luis, usé tu calculadora. Consumo '+(mode==='usd'?'aprox. ':'')+last.kwh.toLocaleString('en-US')+' kWh al mes y le pago a LUMA unos '+fmt(mes)+' al mes. En 15 años serían '+fmt(t15)+'. Quiero mi orientación gratis.';
+    $('send').href = 'https://wa.me/'+PHONE+'?text='+encodeURIComponent(msg);
+  }
+  $('usd').addEventListener('input',calc); $('kwh').addEventListener('input',calc);
+  document.querySelectorAll('.chip').forEach(function(c){
+    c.onclick=function(){
+      growth=+c.getAttribute('data-g');
+      document.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed', x===c)});
+      calc();
+    };
+  });
+  $('share').onclick=function(){
+    var url='https://luislopezpowersolar.github.io/calculadora/';
+    var text = last ? 'Le pago unos '+fmt(last.mes)+' al mes a LUMA. En 15 años serían '+fmt(last.t15)+'. Calcula lo tuyo:' : 'Calcula cuánto le vas a pagar a LUMA:';
+    if(navigator.share){ navigator.share({title:'Calculadora LUMA',text:text,url:url}).catch(function(){}); }
+    else{ window.open('https://wa.me/?text='+encodeURIComponent(text+' '+url),'_blank','noopener'); }
+  };
+})();
+</script>
+</body>
+</html>
